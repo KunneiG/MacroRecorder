@@ -1,0 +1,54 @@
+﻿<Window x:Class="MacroRecorder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Запись действий пользователя" Height="600" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <Button Content="● Записать (F9)" Width="120" Height="30" Click="BtnRecord_Click" Margin="0,0,10,0"/>
+            <Button Content="▶ Играть (F10)" Width="120" Height="30" Click="BtnPlay_Click" Margin="0,0,10,0"/>
+            <Button Content="■ Стоп" Width="80" Height="30" Click="BtnStop_Click" Background="#FFDDDDDD"/>
+        </StackPanel>
+
+        <!-- Файл и Скорость -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,10">
+            <Button Content="Загрузить" Width="80" Height="25" Click="BtnLoad_Click" Margin="0,0,10,0"/>
+            <Button Content="Сохранить" Width="80" Height="25" Click="BtnSave_Click" Margin="0,0,20,0"/>
+            <TextBlock Text="Скорость:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox x:Name="CmbSpeed" Width="60" SelectedIndex="1">
+                <ComboBoxItem Content="0.5"/>
+                <ComboBoxItem Content="1.0"/>
+                <ComboBoxItem Content="2.0"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Список событий -->
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Events}" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="100"/>
+                <DataGridTextColumn Header="Координаты/Клавиша" Binding="{Binding KeyOrButton}" Width="150"/>
+                <DataGridTextColumn Header="X" Binding="{Binding X}" Width="50"/>
+                <DataGridTextColumn Header="Y" Binding="{Binding Y}" Width="50"/>
+                <DataGridTextColumn Header="Задержка (мс)" Binding="{Binding DelayMs}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Статус бар -->
+        <StatusBar Grid.Row="4" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusText}" FontWeight="Bold"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding Events.Count, StringFormat='Событий: {0}'}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
